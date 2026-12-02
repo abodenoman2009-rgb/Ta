@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public-safe learner profile with CEFR level, streak, and learning totals without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 512 },
+        "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "nativeLanguage": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "dailyGoalMinutes": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "learnedWordsCount": { "type": "integer" },
+        "planTier": { "type": "string", "enum": ["free", "pro"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "level", "dailyGoalMinutes", "streakDays", "learnedWordsCount", "planTier", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user settings and PII isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "uiLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "aiMessagesUsedToday": { "type": "integer" },
+        "videoImportsUsedToday": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "uiLanguage", "theme", "aiMessagesUsedToday", "videoImportsUsedToday", "updatedAt"]
+    },
+    "WordProgress": {
+      "title": "WordProgress",
+      "description": "Per-word learning stage completion, stars, saved flag, and mistakes count.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "highestStage": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "stars": { "type": "integer" },
+        "mistakesCount": { "type": "integer" },
+        "saved": { "type": "boolean" },
+        "needsReview": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "wordId", "highestStage", "completed", "stars", "mistakesCount", "saved", "needsReview", "updatedAt"]
+    },
+    "AiSession": {
+      "title": "AiSession",
+      "description": "AI Tutor conversation session metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["free_talk", "roleplay"] },
+        "scenarioId": { "type": "string", "maxLength": 64 },
+        "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "mode", "level", "title", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Individual message turn inside an AI Tutor session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["user", "tutor"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "correction": { "type": "string", "maxLength": 1000 },
+        "explanationAr": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "sender", "text", "createdAt"]
+    },
+    "CurriculumWord": {
+      "title": "CurriculumWord",
+      "description": "Admin-published vocabulary item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "word": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ipa": { "type": "string", "maxLength": 80 },
+        "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "chapterTitleEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapterTitleAr": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "translationAr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "definitionEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "exampleEn": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "exampleAr": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "word", "level", "chapterId", "chapterTitleEn", "chapterTitleAr", "translationAr", "definitionEn", "exampleEn", "exampleAr", "published", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "English practice post in the community feed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "authorLevel", "content", "visibility", "likesCount", "commentsCount", "createdAt"]
+    },
+    "CommunityComment": {
+      "title": "CommunityComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorUid", "authorName", "content", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation report for admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["post", "user", "comment"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public-safe learner profile summary."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII and user preferences."
+    },
+    "/users/{userId}/progress/{wordId}": {
+      "schema": { "$ref": "#/entities/WordProgress" },
+      "description": "Vocabulary lesson progress per word."
+    },
+    "/users/{userId}/ai_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AiSession" },
+      "description": "AI Tutor conversation sessions."
+    },
+    "/users/{userId}/ai_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Messages within an AI Tutor session."
+    },
+    "/curriculum_words/{wordId}": {
+      "schema": { "$ref": "#/entities/CurriculumWord" },
+      "description": "Admin-published vocabulary cards."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Public English learning community posts."
+    },
+    "/community_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityComment" },
+      "description": "Comments on a community post."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports submitted by users."
+    }
+  }
+}

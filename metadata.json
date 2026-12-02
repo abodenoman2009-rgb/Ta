@@ -1,0 +1,6 @@
+{
+  "name": "Lisan — لسان",
+  "description": "Bilingual Arabic and English learning platform with A1-C2 vocabulary lessons, video shadowing, AI conversation tutor, and live peer practice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
